@@ -164,7 +164,7 @@
     <string name="mine_speed">Speed</string>
     <string name="mine_temp">Battery temperature</string>
     <string name="mine_temp_hint">Pause at 60 °C, resumes at 50 °C.</string>
-    <string name="mine_thermal">Phone heat (Android)</string>
+    <string name="mine_thermal">Phone heat</string>
     <string name="mine_thermal_hint">Processor and casing, measured by Android. Pause at “Strong”, resumes at “Light”.</string>
     <string-array name="mine_thermal_levels">
         <item>Normal</item>

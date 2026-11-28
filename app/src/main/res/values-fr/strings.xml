@@ -163,7 +163,7 @@
     <string name="mine_speed">Vitesse</string>
     <string name="mine_temp">Température batterie</string>
     <string name="mine_temp_hint">Pause à 60 °C, reprise à 50 °C.</string>
-    <string name="mine_thermal">Chauffe du téléphone (Android)</string>
+    <string name="mine_thermal">Chauffe Android</string>
     <string name="mine_thermal_hint">Processeur et boîtier, mesurés par Android. Pause à « Forte », reprise à « Légère ».</string>
     <string-array name="mine_thermal_levels">
         <item>Normale</item>

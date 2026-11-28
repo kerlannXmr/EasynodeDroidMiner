@@ -1024,11 +1024,6 @@ fun MiningScreen() {
                 }
             }
             HorizontalDivider()
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(10.dp).background(stateColor, CircleShape))
-                Spacer(Modifier.width(8.dp))
-                Text(stateText, fontWeight = FontWeight.SemiBold)
-            }
             // Température de la batterie (celle qui sert à la pause 60 °C / reprise 50 °C)
             if (m.enabled && mi != null && mi.tempC > 0f) {
                 KV(
@@ -1055,6 +1050,12 @@ fun MiningScreen() {
                     },
                 )
                 Hint(stringResource(R.string.mine_thermal_hint))
+            }
+            // État du minage (en marche, en pause…) sous les températures
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(10.dp).background(stateColor, CircleShape))
+                Spacer(Modifier.width(8.dp))
+                Text(stateText, fontWeight = FontWeight.SemiBold)
             }
             if (m.enabled && mi != null && mi.active) {
                 KV(stringResource(R.string.mine_speed), "${mi.speed} H/s")
