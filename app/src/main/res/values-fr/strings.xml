@@ -158,9 +158,22 @@
     <string name="mine_pause_address">Entre une adresse valide pour miner</string>
     <string name="mine_pause_sync">En pause : en attente de la synchronisation du nœud</string>
     <string name="mine_pause_charging">En pause : branche le téléphone sur son chargeur</string>
-    <string name="mine_pause_hot">En pause : le téléphone est trop chaud, il refroidit</string>
+    <string name="mine_pause_hot">En pause : batterie trop chaude, elle refroidit</string>
+    <string name="mine_pause_system_hot">En pause : Android signale que le téléphone surchauffe, il refroidit</string>
     <string name="mine_speed">Vitesse</string>
     <string name="mine_temp">Température batterie</string>
+    <string name="mine_temp_hint">Pause à 60 °C, reprise à 50 °C.</string>
+    <string name="mine_thermal">Chauffe du téléphone (Android)</string>
+    <string name="mine_thermal_hint">Processeur et boîtier, mesurés par Android. Pause à « Forte », reprise à « Légère ».</string>
+    <string-array name="mine_thermal_levels">
+        <item>Normale</item>
+        <item>Légère</item>
+        <item>Modérée</item>
+        <item>Forte</item>
+        <item>Critique</item>
+        <item>Urgence</item>
+        <item>Arrêt imminent</item>
+    </string-array>
     <string name="mine_threads_label">Cœurs utilisés</string>
     <string name="mine_blocks">Blocs trouvés</string>
     <string name="mine_chance">Chance estimée</string>
@@ -175,7 +188,7 @@
     <string name="mine_only_charging">Seulement en charge</string>
     <string name="mine_only_charging_hint">Met le minage en pause quand le téléphone est sur batterie.</string>
     <string name="mine_pause_hot_set">Pause si le téléphone chauffe</string>
-    <string name="mine_pause_hot_set_hint">Pause à partir de 60 °C, reprise une fois redescendu à 50 °C.</string>
+    <string name="mine_pause_hot_set_hint">Pause si la batterie atteint 60 °C ou si Android signale une surchauffe. Reprise une fois refroidi.</string>
     <string name="mine_warn_title">À savoir</string>
     <string name="mine_warn">Le minage solo est une loterie : un téléphone a très peu de chances de trouver un bloc. S’il en trouve un, toute la récompense (environ 0,6 XMR) va sur ton adresse. Le minage fait chauffer le téléphone, use la batterie et ralentit le nœud. Il ne tourne que quand le nœud est synchronisé. Par défaut, il utilise le mode léger (environ 256 Mo de mémoire) pour qu’Android ne ferme pas l’app.</string>
     <string name="notif_mining">minage %1$d H/s</string>

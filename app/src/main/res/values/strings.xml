@@ -159,9 +159,22 @@
     <string name="mine_pause_address">Enter a valid address to mine</string>
     <string name="mine_pause_sync">Paused: waiting for the node to be synchronized</string>
     <string name="mine_pause_charging">Paused: plug the phone into its charger</string>
-    <string name="mine_pause_hot">Paused: the phone is too hot, it is cooling down</string>
+    <string name="mine_pause_hot">Paused: battery too hot, it is cooling down</string>
+    <string name="mine_pause_system_hot">Paused: Android reports the phone is overheating, it is cooling down</string>
     <string name="mine_speed">Speed</string>
     <string name="mine_temp">Battery temperature</string>
+    <string name="mine_temp_hint">Pause at 60 °C, resumes at 50 °C.</string>
+    <string name="mine_thermal">Phone heat (Android)</string>
+    <string name="mine_thermal_hint">Processor and casing, measured by Android. Pause at “Strong”, resumes at “Light”.</string>
+    <string-array name="mine_thermal_levels">
+        <item>Normal</item>
+        <item>Light</item>
+        <item>Moderate</item>
+        <item>Strong</item>
+        <item>Critical</item>
+        <item>Emergency</item>
+        <item>Shutdown</item>
+    </string-array>
     <string name="mine_threads_label">Cores used</string>
     <string name="mine_blocks">Blocks found</string>
     <string name="mine_chance">Estimated chance</string>
@@ -176,7 +189,7 @@
     <string name="mine_only_charging">Only while charging</string>
     <string name="mine_only_charging_hint">Pauses mining when the phone runs on battery.</string>
     <string name="mine_pause_hot_set">Pause if the phone gets hot</string>
-    <string name="mine_pause_hot_set_hint">Pauses from 60 °C, resumes once it cools down to 50 °C.</string>
+    <string name="mine_pause_hot_set_hint">Pauses if the battery reaches 60 °C or if Android reports overheating. Resumes once it has cooled down.</string>
     <string name="mine_warn_title">Good to know</string>
     <string name="mine_warn">Solo mining is a lottery: a phone has very little chance of finding a block. If it does, the whole reward (about 0.6 XMR) goes to your address. Mining heats the phone, wears the battery and slows down the node. It only runs when the node is synchronized. By default it uses the light mode (about 256 MB of memory) so that Android doesn’t close the app.</string>
     <string name="notif_mining">mining %1$d H/s</string>

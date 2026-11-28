@@ -160,7 +160,7 @@ Mining starts and stops on its own: it waits for the node to be synchronized, pa
 | Payout address | Main address of your wallet (starts with `4`) | – |
 | Cores | Number of CPU cores used for mining | 1 |
 | Only while charging | Pauses mining when the phone runs on battery | Off |
-| Pause if the phone gets hot | Pauses mining from 60 °C (battery temperature) or if Android reports a severe overheating, and resumes once it cools down to 50 °C | On |
+| Pause if the phone gets hot | Pauses mining if the battery reaches 60 °C (resumes at 50 °C) or if Android reports strong overheating of the processor or casing (resumes once back to light). Both are shown in the Mining tab | On |
 
 ### Light mode and fast mode
 

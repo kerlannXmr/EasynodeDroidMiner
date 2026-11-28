@@ -111,6 +111,7 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
@@ -1039,6 +1040,21 @@ fun MiningScreen() {
                         else -> Color.Unspecified
                     },
                 )
+                Hint(stringResource(R.string.mine_temp_hint))
+            }
+            // Niveau de chauffe donné par Android (processeur, boîtier) : pause à « Forte »
+            if (m.enabled && mi != null && mi.thermal >= 0) {
+                val levels = stringArrayResource(R.array.mine_thermal_levels)
+                KV(
+                    stringResource(R.string.mine_thermal),
+                    levels[mi.thermal.coerceIn(0, levels.size - 1)],
+                    when {
+                        mi.thermal >= 3 -> Err
+                        mi.thermal == 2 -> Warn
+                        else -> Color.Unspecified
+                    },
+                )
+                Hint(stringResource(R.string.mine_thermal_hint))
             }
             if (m.enabled && mi != null && mi.active) {
                 KV(stringResource(R.string.mine_speed), "${mi.speed} H/s")

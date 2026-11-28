@@ -39,7 +39,8 @@ enum class MiningPause(@StringRes val text: Int) {
     BAD_ADDRESS(R.string.mine_pause_address),
     NOT_SYNCED(R.string.mine_pause_sync),
     NOT_CHARGING(R.string.mine_pause_charging),
-    TOO_HOT(R.string.mine_pause_hot),
+    TOO_HOT(R.string.mine_pause_hot),               // batterie à 60 °C
+    SYSTEM_HOT(R.string.mine_pause_system_hot),     // Android signale une surchauffe
 }
 
 data class MiningInfo(
@@ -49,6 +50,7 @@ data class MiningInfo(
     val difficulty: Long,  // difficulté du réseau
     val pause: MiningPause?,
     val tempC: Float = 0f, // température de la batterie (°C, 0 si inconnue)
+    val thermal: Int = -1, // niveau de chauffe donné par Android (0 = normal … 6), -1 si inconnu
 )
 
 /** État partagé entre le service (qui fait tourner monerod) et l'interface. */

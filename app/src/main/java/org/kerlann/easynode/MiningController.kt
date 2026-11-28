@@ -21,7 +21,8 @@ class MiningController(private val ctx: Context) {
         const val COOL_C = 50f   // reprise seulement quand c'est redescendu à 50 °C
     }
 
-    private var hot = false
+    private var hotBattery = false   // batterie trop chaude (60 °C → 50 °C)
+    private var hotSystem = false    // Android signale une surchauffe (processeur, boîtier)
     private var lastPause: MiningPause? = null
     private var lastError: String? = null
 
@@ -41,13 +42,15 @@ class MiningController(private val ctx: Context) {
         val threads = m.threads.coerceIn(1, maxMiningThreads())
         val address = m.address.trim()
         val (charging, tempC) = battery()
-        updateHot(m.pauseHot, tempC)
+        val thermal = thermalStatus()
+        updateHot(m.pauseHot, tempC, thermal)
 
         val pause = when {
             !isValidMiningAddress(address) -> MiningPause.BAD_ADDRESS
             !synced -> MiningPause.NOT_SYNCED
             m.onlyCharging && !charging -> MiningPause.NOT_CHARGING
-            m.pauseHot && hot -> MiningPause.TOO_HOT
+            m.pauseHot && hotBattery -> MiningPause.TOO_HOT
+            m.pauseHot && hotSystem -> MiningPause.SYSTEM_HOT
             else -> null
         }
         if (pause != lastPause) {
@@ -75,6 +78,7 @@ class MiningController(private val ctx: Context) {
                 difficulty = st?.optLong("difficulty") ?: 0L,
                 pause = pause,
                 tempC = tempC,
+                thermal = thermal,
             )
         )
     }
@@ -113,14 +117,22 @@ class MiningController(private val ctx: Context) {
         return plugged to temp
     }
 
+    /** Niveau de chauffe donné par Android (processeur, boîtier) : 0 = normal … 6, -1 si inconnu. */
+    private fun thermalStatus(): Int =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
+            ctx.getSystemService(PowerManager::class.java).currentThermalStatus
+        else -1
+
     /**
-     * Pause si la batterie atteint 60 °C, ou si Android signale lui-même une surchauffe grave
-     * (sécurité). Reprise seulement à 50 °C, pour laisser le téléphone refroidir vraiment.
+     * Deux protections, chacune avec sa propre reprise pour éviter le marche/arrêt en boucle :
+     * - batterie : pause à 60 °C, reprise à 50 °C ;
+     * - Android (processeur, boîtier) : pause au niveau « Forte », reprise au niveau « Légère ».
+     * La batterie peut rester tiède alors que le processeur chauffe : d'où les deux.
      */
-    private fun updateHot(enabled: Boolean, tempC: Float) {
-        if (!enabled) { hot = false; return }
-        val severe = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
-            ctx.getSystemService(PowerManager::class.java).currentThermalStatus >= PowerManager.THERMAL_STATUS_SEVERE
-        hot = severe || tempC >= HOT_C || (hot && tempC > COOL_C)
+    private fun updateHot(enabled: Boolean, tempC: Float, thermal: Int) {
+        if (!enabled) { hotBattery = false; hotSystem = false; return }
+        hotBattery = tempC >= HOT_C || (hotBattery && tempC > COOL_C)
+        hotSystem = thermal >= PowerManager.THERMAL_STATUS_SEVERE ||
+            (hotSystem && thermal > PowerManager.THERMAL_STATUS_LIGHT)
     }
 }
