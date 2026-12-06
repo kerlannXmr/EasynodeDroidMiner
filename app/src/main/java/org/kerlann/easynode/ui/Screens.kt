@@ -876,6 +876,7 @@ fun SettingsScreen() {
                 .padding(horizontal = 16.dp, vertical = 10.dp),
         ) {
             VersionRow("Monero", "v${BuildConfig.MONERO_VERSION}")
+            VersionRow("Tor", "v${BuildConfig.TOR_VERSION}")
             VersionRow("EasynodeDroid Miner", BuildConfig.VERSION_NAME)
         }
     }
@@ -1223,6 +1224,7 @@ private fun diagnosticHeader(ctx: Context): String {
     return buildString {
         appendLine("=== EasynodeDroid Miner ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) ===")
         appendLine("monerod: ${BuildConfig.MONERO_VERSION}")
+        appendLine("tor: ${BuildConfig.TOR_VERSION}")
         appendLine("Android: ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL}")
         appendLine("Tor: ${onOff(s.torTx)} · RPC LAN: ${onOff(s.rpcLan)} · RPC auth: ${onOff(s.rpcLogin)} · storage: ${if (s.storageIndex == 0) "internal" else "SD #${s.storageIndex}"} · ban list: ${onOff(s.useBanList)}")
         appendLine("=".repeat(40))
