@@ -29,6 +29,7 @@ android {
         ndk { abiFilters += "arm64-v8a" }
         buildConfigField("String", "UPDATE_REPO", "\"${System.getenv("GITHUB_REPOSITORY") ?: ""}\"")
         buildConfigField("String", "MONERO_VERSION", "\"${System.getenv("MONERO_VERSION") ?: "dev"}\"")
+        buildConfigField("String", "TOR_VERSION", "\"${Regex("tor-android:([0-9.]+)").find(file("build.gradle.kts").readText())?.groupValues?.get(1) ?: "?"}\"")
     }
 
     signingConfigs {
