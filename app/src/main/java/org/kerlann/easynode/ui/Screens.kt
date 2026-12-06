@@ -877,7 +877,7 @@ fun SettingsScreen() {
         ) {
             VersionRow("Monero", "v${BuildConfig.MONERO_VERSION}")
             VersionRow("Tor", "v${BuildConfig.TOR_VERSION}")
-            VersionRow("EasynodeDroid Miner", BuildConfig.VERSION_NAME)
+            VersionRow("App", BuildConfig.VERSION_NAME)
         }
     }
 
